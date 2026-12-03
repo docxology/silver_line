@@ -1,9 +1,11 @@
 from __future__ import annotations
 
+from collections.abc import Callable, Iterable
 from dataclasses import fields
 from hashlib import sha256
 import json
 import math
+from typing import cast
 
 from .records import ReleaseDeclaration, SuccessionItem
 
@@ -36,14 +38,15 @@ def source_value(value: object) -> object:
     No class names from a snapshot are ever imported or instantiated.
     """
     if type(value) in (SuccessionItem, ReleaseDeclaration):
+        record = cast(SuccessionItem | ReleaseDeclaration, value)
         return {
             "kind": type(value).__name__,
             "value": {
-                f.name: source_value(getattr(value, f.name)) for f in fields(value)
+                f.name: source_value(getattr(record, f.name)) for f in fields(record)
             },
         }
     if type(value) in (tuple, list, set, frozenset):
-        items = [source_value(v) for v in value]
+        items = [source_value(v) for v in cast(Iterable[object], value)]
         if type(value) in (set, frozenset):
             items.sort(key=canonical_json)
         return {"kind": type(value).__name__, "value": items}
@@ -73,7 +76,10 @@ def canonical_source(raw: object) -> str:
     if type(raw) in (list, tuple, set, frozenset):
         value = {
             "kind": "scan",
-            "value": sorted((source_value(item) for item in raw), key=canonical_json),
+            "value": sorted(
+                (source_value(item) for item in cast(Iterable[object], raw)),
+                key=canonical_json,
+            ),
         }
     else:
         value = source_value(raw)
@@ -89,25 +95,30 @@ def _restore_value(value: object) -> object:
         return value
     if type(value) is not dict or set(value) != {"kind", "value"}:
         raise ValueError("invalid Silver source value")
-    kind, payload = value["kind"], value["value"]
+    node = cast(dict[str, object], value)
+    kind, payload = node["kind"], node["value"]
     if type(kind) is not str:
         raise ValueError("invalid Silver source kind")
     if kind == "text-code-units":
-        if (
-            type(payload) is not list
-            or not payload
-            or any(type(p) is not int or not 0 <= p <= 0x10FFFF for p in payload)
-            or not any(0xD800 <= p <= 0xDFFF for p in payload)
+        if type(payload) is not list or not payload or any(
+            type(p) is not int or not 0 <= p <= 0x10FFFF for p in payload
         ):
             raise ValueError("invalid Silver source text-code-units")
-        return "".join(chr(p) for p in payload)
+        code_units = cast(list[int], payload)
+        if not any(0xD800 <= p <= 0xDFFF for p in code_units):
+            raise ValueError("invalid Silver source text-code-units")
+        return "".join(chr(p) for p in code_units)
     if kind in ("SuccessionItem", "ReleaseDeclaration"):
         record = SuccessionItem if kind == "SuccessionItem" else ReleaseDeclaration
         if type(payload) is not dict or set(payload) != {
             f.name for f in fields(record)
         }:
             raise ValueError("invalid Silver source record fields")
-        return record(**{key: _restore_value(v) for key, v in payload.items()})
+        # Native values may include malformed field data for the evaluator to classify.
+        record_values = cast(dict[str, object], payload)
+        restore_record = cast(Callable[..., object], record)
+        decoded_fields = {key: _restore_value(v) for key, v in record_values.items()}
+        return restore_record(**decoded_fields)
     if kind in ("list", "tuple", "set", "frozenset"):
         if type(payload) is not list:
             raise ValueError("invalid Silver source container")
@@ -149,21 +160,19 @@ def restore_source(snapshot: object) -> object:
     Pass a JSON-decoded snapshot, then pass its restored native scan directly to
     read_succession. This is not JSON fixture admission or generic object loading.
     """
-    if (
-        type(snapshot) is not dict
-        or set(snapshot) != {"codec", "value"}
-        or snapshot["codec"] != SOURCE_CODEC
-    ):
+    if type(snapshot) is not dict or set(snapshot) != {"codec", "value"}:
         raise ValueError("expected a versioned silver.source/1 snapshot")
-    value = snapshot["value"]
-    if (
-        type(value) is dict
-        and set(value) == {"kind", "value"}
-        and value["kind"] == "scan"
-    ):
-        if type(value["value"]) is not list:
-            raise ValueError("invalid Silver source scan")
-        return tuple(_restore_value(item) for item in value["value"])
+    envelope = cast(dict[str, object], snapshot)
+    if envelope["codec"] != SOURCE_CODEC:
+        raise ValueError("expected a versioned silver.source/1 snapshot")
+    value = envelope["value"]
+    if type(value) is dict and set(value) == {"kind", "value"}:
+        node = cast(dict[str, object], value)
+        if node["kind"] == "scan":
+            items = node["value"]
+            if type(items) is not list:
+                raise ValueError("invalid Silver source scan")
+            return tuple(_restore_value(item) for item in items)
     return _restore_value(value)
 
 
