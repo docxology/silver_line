@@ -134,5 +134,14 @@ PDF, and HTML. Inside the staged Silver Line project, inspect:
 - `output/reports/validation_report.md` for the validation receipt
 
 Tracked native figure inputs remain part of the Source archive. The ignored
-PDF and web outputs are generated separately. For release evidence, follow
-[the publication procedure](publication.md) and retain the provenance receipt.
+PDF and web outputs are generated separately. The figure build rasterizes the
+cover SVG with the local converter and fonts, then the PDF uses the staged
+PNG. Compare that PNG with the committed cover using the render checkout.
+
+```bash
+git -C "$render_project" diff HEAD -- output/figures/silver_line_cover.png
+```
+
+If the cover differs, retain both SHA-256 digests and the converter version
+with the provenance receipt. Follow [the publication procedure](publication.md)
+for release evidence.
