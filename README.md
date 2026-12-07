@@ -1,5 +1,7 @@
 # silver_line
 
+**Publication:** Silver Line, v0.5.0 — Daniel Ari Friedman. Archived on Zenodo: [10.5281/zenodo.24069439](https://doi.org/10.5281/zenodo.24069439) · [Cite this work](CITATION.cff)
+
 A memory-and-succession line in the docxology line set (admitted 2026-09-01).
 
 ![Silver Line cover: what is preserved, what is entrusted, what may lapse](output/figures/silver_line_cover.png)
