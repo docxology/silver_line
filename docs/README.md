@@ -8,6 +8,7 @@ evidence establishes.
 | Task | Guide |
 | --- | --- |
 | Read a succession declaration or declare a release | [Usage](usage.md) |
+| Integrate with the package or build native artifacts | [API guide](api/README.md) |
 | Interpret, archive, or replay a verdict | [Report schema and migration](report-schema.md) |
 | Install, verify, or build figures | [Development](development.md) |
 | Read the paper or render PDF and HTML | [Manuscript index](manuscript/README.md) and [pinned render commands](development.md#render-and-validate-the-manuscript) |
