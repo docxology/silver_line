@@ -25,6 +25,7 @@ permission and never a promise that anything survives. See the
 Start with the [documentation index](docs/README.md) for setup, native
 verification, and the canonical manuscript. The [usage guide](docs/usage.md)
 shows dated reads and subject-bound release declarations. The
+[API guide](docs/api/README.md) maps Python imports and artifact interfaces. The
 [report schema](docs/report-schema.md) covers provenance and replay.
 
 Build and verify the PDF and HTML with the

@@ -2,9 +2,9 @@
 
 ## Working contract
 
-- Standalone: installs, tests, checks, builds figures, and renders with zero
-  sibling checkouts. Absence of a sibling is an outcome (`NOT_INSTALLED`),
-  never an exception or a fabricated value.
+- Standalone: install, test, check, and build figures without sibling line
+  checkouts. Envelope tests use the frozen schema when no sibling schema is
+  available. The manuscript uses the [pinned Template workflow](docs/development.md#render-and-validate-the-manuscript).
 - Pure standard library at runtime. Dev deps: pytest, pytest-cov, ruff.
 - No mocking framework anywhere (`tests/test_no_mocks.py` enforces).
 - Fail closed on empty scan sets; set aside unknown input with notes.
@@ -28,7 +28,9 @@ uv run python -m silver_line.artifacts --check
 
 ## Layout
 
-`src/silver_line/` — version, enums, records, registry, intake, evaluator,
-serialization, invariants, figures/. `tests/` — suite incl. no-mocks gate
-and envelope field-set parity. `data/` — ledgers, envelopes, binding.
-`docs/manuscript/` — the line's own manuscript with `:::` formalism blocks.
+The [source map](src/silver_line/README.md) lists implementation modules.
+The [API guide](docs/api/README.md) tracks exported names and artifact contracts.
+The [tests](tests/README.md) cover native readings, no mocks, and envelope
+field-set parity. [Data](data/README.md) holds the ledgers, envelopes, and
+binding. The [manuscript](docs/manuscript/README.md) holds the formalism blocks
+and points to their verification commands.
