@@ -41,8 +41,8 @@ alternative only with owner authority for the specific object. A RESERVED DOI
 is not a published deposit; verify the actual record and authorized contents
 before recording a published identifier for that edition/object.
 
-Commit on main, create an annotated vX.Y.Z tag and push main and the tag through
-the GitVault repository lease. Verify both remote object identities with
+Commit on main, create an annotated vX.Y.Z tag and push main and the tag with
+ordinary Git after checking ownership. Verify both remote object identities with
 git ls-remote, including the annotated tag's peeled commit. Inspect authenticated
 repository hooks immediately before creating a GitHub Release. On November 8,
 2026, the owner authorized this campaign with the existing public repositories'
