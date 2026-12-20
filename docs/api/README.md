@@ -39,6 +39,29 @@ and cover metadata. The [figure script](../../scripts/build_figures.py) also
 rasterizes the cover with `rsvg-convert` and writes the registry JSON under
 `output/figures/`.
 
+## Fixture artifacts and replay
+
+These interfaces live in [`silver_line.artifacts`](../../src/silver_line/artifacts.py).
+Use [the report schema](../report-schema.md) for the native records.
+
+| Interface | Inputs and result |
+| --- | --- |
+| `fixture_items(fixture)` | Admit an ordinary JSON-decoded fixture dictionary and return a tuple of native items. Item tags and evidence use JSON arrays. The release may be omitted, null, or a dictionary with exactly the `ReleaseDeclaration` fields. |
+| `artifact_payloads(fixture)` | Read the fixture items with its supplied `review_date` and `subject_id`. Return the envelope and a mapping from relative report/snapshot paths to serialized text. The snapshots represent the fixture, the original fixture-derived scan before evaluator normalization, normalized items, and the registry. This function writes no files. |
+| `build_envelope(verdict, source_refs)`, `validate_envelope(envelope, verdict, source_refs)` | Build the envelope from a verdict with an explicit subject, review date, and registry identity. References use `sha256:<digest>:data/snapshots/<digest>.json` and must include paths for the verdict's `registry_digest`, `source_digest`, and `declaration_digest`. Validation compares the supplied mapping with the regenerated envelope. Both functions operate on the supplied values and do not open the referenced files. |
+| `build_artifacts(root, *, check=False)` | Use the JSON files directly under `data/fixtures/` and return the sorted relative paths of the expected artifacts. Both modes reject an empty fixture set and any entry matching `data/envelopes/*.json` without the same filename under `data/fixtures/`. The scan ignores non-JSON files and nested entries. Write mode preserves matching reports and snapshots at existing content addresses and refuses conflicting content there. Check mode compares regenerated UTF-8 text without writing. It leaves unrelated reports and snapshots outside the replay check. |
+
+For replay, pass the JSON-decoded snapshot to `restore_source`. A restored
+fixture dictionary goes to `fixture_items`. Pass a restored native original
+scan directly to `read_succession` with the report's subject, date, and
+registry. See [the report schema](../report-schema.md) for full replay.
+
+From a prepared source checkout, `python -m silver_line.artifacts` writes
+the generated reports, snapshots, and envelopes. Add `--check` for a
+read-only comparison. The comparison uses text reads that normalize line
+endings, so LF and CRLF representations can compare equal. Use the
+[publication procedure](../publication.md) for checks on exact artifact bytes.
+
 ## Internal and cross-repository boundaries
 
 - [Validation](../../src/silver_line/validation.py) checks the date and
@@ -46,12 +69,6 @@ rasterizes the cover with `rsvg-convert` and writes the registry JSON under
   applies the shared admission check before registry-wide semantic checks.
   The module-local [`Keepsake` record](../../src/silver_line/records.py)
   represents a registry rule.
-- [Artifacts](../../src/silver_line/artifacts.py) admits ordinary JSON fixtures,
-  constructs dated subject-bound report envelopes, and compares or writes
-  content-addressed reports and snapshots. In a prepared source checkout,
-  `python -m silver_line.artifacts --check` replays the fixtures and checks
-  persisted content. Ordinary fixture admission and native snapshot
-  restoration are separate entry points.
 - [Formalism](../../src/silver_line/formalism.py) scans the manuscript through
   [the ledger script](../../scripts/gen_formalism_ledger.py) to derive the
   formalism ledger. Use [the manuscript instructions](../manuscript/AGENTS.md)
