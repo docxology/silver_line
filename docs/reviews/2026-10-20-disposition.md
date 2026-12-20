@@ -1,7 +1,7 @@
 # Review implementation disposition
 
 Review source: the LineSet email received 2026-10-21, copied verbatim into
-`Local/lineset-review-packets-20261021/silver_line.review.md` on GitVault.
+`Local/lineset-review-packets-20261021/silver_line.review.md` on the release volume.
 Body SHA-256: `433af116b835b7deafa31fc9fcbf24fc72dd539453915d23f3f85b302ef4ff1b`.
 Reviewed base: `c66ccb46fe32aea4ba3ac03b149403b1a33bc1fb`.
 
@@ -10,7 +10,7 @@ the added review regressions produced **18 failed, 1 passed**. The passing
 case was a valid custodian without acknowledgement: the original evaluator
 already reported that gap, so that branch was retained. The failing cases
 reproduced all eight numbered findings. Full failure output is retained in
-the release run directory on GitVault and accompanies the release evidence.
+the release run directory on the release volume and accompanies the release evidence.
 
 | Item | Disposition | Implementation and acceptance evidence |
 |---|---|---|
