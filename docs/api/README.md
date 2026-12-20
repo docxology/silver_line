@@ -46,10 +46,15 @@ Use [the report schema](../report-schema.md) for the native records.
 
 | Interface | Inputs and result |
 | --- | --- |
-| `fixture_items(fixture)` | Admit an ordinary JSON-decoded fixture mapping and return a tuple of native items. Item tags and evidence use JSON arrays. A release uses a field mapping or null. Use `restore_source` first if the input is a decoded, versioned source snapshot. |
-| `artifact_payloads(fixture)` | Read the fixture items with its supplied `review_date` and `subject_id`. Return the envelope and a mapping from relative report/snapshot paths to serialized text. The snapshots represent the fixture, the admitted original scan, normalized items, and the registry. This function writes no files. |
-| `build_envelope(verdict, source_refs)`, `validate_envelope(envelope, verdict, source_refs)` | Build the envelope from a verdict with an explicit subject, review date, and registry identity. References use `sha256:<digest>:data/snapshots/<digest>.json` and must name at least the registry, original scan, and normalized declarations. Validation compares the supplied mapping with the regenerated envelope. Both functions operate on the supplied values and do not open the referenced files. |
-| `build_artifacts(root, *, check=False)` | Use the JSON files directly under `data/fixtures/` and return the sorted relative paths of the expected artifacts. Both modes reject an empty fixture set and any envelope without a matching fixture basename. Write mode preserves matching reports and snapshots at existing content addresses and refuses conflicting content there. Check mode compares regenerated UTF-8 text without writing. It leaves unrelated reports and snapshots outside the replay check. |
+| `fixture_items(fixture)` | Admit an ordinary JSON-decoded fixture dictionary and return a tuple of native items. Item tags and evidence use JSON arrays. The release may be omitted, null, or a dictionary with exactly the `ReleaseDeclaration` fields. |
+| `artifact_payloads(fixture)` | Read the fixture items with its supplied `review_date` and `subject_id`. Return the envelope and a mapping from relative report/snapshot paths to serialized text. The snapshots represent the fixture, the original fixture-derived scan before evaluator normalization, normalized items, and the registry. This function writes no files. |
+| `build_envelope(verdict, source_refs)`, `validate_envelope(envelope, verdict, source_refs)` | Build the envelope from a verdict with an explicit subject, review date, and registry identity. References use `sha256:<digest>:data/snapshots/<digest>.json` and must include paths for the verdict's `registry_digest`, `source_digest`, and `declaration_digest`. Validation compares the supplied mapping with the regenerated envelope. Both functions operate on the supplied values and do not open the referenced files. |
+| `build_artifacts(root, *, check=False)` | Use the JSON files directly under `data/fixtures/` and return the sorted relative paths of the expected artifacts. Both modes reject an empty fixture set and any entry matching `data/envelopes/*.json` without the same filename under `data/fixtures/`. The scan ignores non-JSON files and nested entries. Write mode preserves matching reports and snapshots at existing content addresses and refuses conflicting content there. Check mode compares regenerated UTF-8 text without writing. It leaves unrelated reports and snapshots outside the replay check. |
+
+For replay, pass the JSON-decoded snapshot to `restore_source`. A restored
+fixture dictionary goes to `fixture_items`. Pass a restored native original
+scan directly to `read_succession` with the report's subject, date, and
+registry. See [the report schema](../report-schema.md) for full replay.
 
 From a prepared source checkout, `python -m silver_line.artifacts` writes
 the generated reports, snapshots, and envelopes. Add `--check` for a
