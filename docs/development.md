@@ -21,8 +21,8 @@ uv tool run ty==0.0.90 check src
 ```
 
 The native suite enforces the configured 90% coverage floor. The
-[usage guide](usage.md) gives executable examples. The fixture check compares
-replayed reports, snapshots, and envelope bytes with the current cohort.
+[usage guide](usage.md) gives executable examples. The fixture check compares the regenerated reports, snapshots, and
+envelopes as UTF-8 text for the current cohort.
 Run generators in a disposable Git checkout when checking reproducibility of
 tracked files.
 
@@ -68,8 +68,10 @@ date; `last_reviewed` remains only a declared evidence label.
 Generate examples with `uv run python -m silver_line.artifacts`. Canonical
 reports and original/normalized/fixture/registry snapshots are addressed by
 SHA-256 under `data/reports/` and `data/snapshots/`. The builder refuses to
-overwrite different bytes at an existing content address. The check mode
-replays all fixtures and checks exact persisted bytes. Original and normalized
+overwrite different decoded content at an existing address. Check mode
+replays each fixture and compares the expected files as UTF-8 text with
+newline normalization. See [fixture artifacts and replay](api/README.md#fixture-artifacts-and-replay)
+for the check scope and [publication](publication.md) for exact-byte custody. Original and normalized
 declarations are distinct snapshots; neither establishes factual custody.
 For complete replay, call `restore_source` on a JSON-decoded original source
 snapshot, then pass the restored native scan directly to `read_succession`.
