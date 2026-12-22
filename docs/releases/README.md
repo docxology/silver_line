@@ -4,6 +4,11 @@ Per-release records: notes for `v0.1.0` and `v0.2.0`, plus the v0.2.0 gate,
 audit, artifact and rendered-provenance files. These are historical receipts;
 a new release adds its own files rather than rewriting theirs.
 
+For v0.5.0, see the [GitHub release](https://github.com/docxology/silver_line/releases/tag/v0.5.0)
+and the [verified source ZIP](https://doi.org/10.5281/zenodo.24124425).
+The [publication guide](../publication.md) distinguishes this deposit from
+the v0.4.0 source ZIP and the v0.1.0 working paper.
+
 `v0.4.0.gates.json` records that edition's native suite, isolated wheel and source
 distribution consumers, and configured PDF/HTML qualification.
 `v0.4.0.artifacts.json` inventories the complete committed publication bundle.

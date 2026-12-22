@@ -24,17 +24,20 @@ Record the engine commit, commands, output checksums, validation receipt, and
 visual inspection. Render and validation failures belong in the release
 report. Use the engine as external build tooling.
 
-For source version 0.5.0, cite the repository until an archive for that exact
-edition is independently verified:
+For source version 0.5.0, cite the verified Zenodo source ZIP:
 
 > Friedman, D. A. (2026). *silver_line* (version 0.5.0) [Software source].
-> <https://github.com/docxology/silver_line>
+> <https://doi.org/10.5281/zenodo.24124425>
 
-Previously verified source archive: version 0.4.0, *The Silver Line: A
-Memory-and-Succession Instrument*, <https://doi.org/10.5281/zenodo.24069439>.
-It identifies that source ZIP only, not version 0.5.0 or a standalone rendered
-manuscript. DOI `10.5281/zenodo.22833486` remains an earlier historical archive
-reference; its edition is not established by this metadata.
+The deposit contains `docxology/silver_line-v0.5.0.zip`. Its 142 files
+match the [v0.5.0 Git tag](https://github.com/docxology/silver_line/tree/v0.5.0).
+Zenodo catalogs the record as a working paper. The deposited object is the
+source ZIP.
+
+The [v0.4.0 archive](https://doi.org/10.5281/zenodo.24069439) is a separate
+source ZIP. The [v0.1.0 working paper](https://doi.org/10.5281/zenodo.22833486)
+was published on September 18, 2026 and contains one file, the PDF
+`silver_line_combined.pdf`.
 Keep historical titles and identifiers unchanged. A local metadata assertion is
 not external publication evidence. Manual reserve-first publication is an
 alternative only with owner authority for the specific object. A RESERVED DOI
