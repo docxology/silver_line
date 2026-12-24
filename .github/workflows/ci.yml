@@ -19,5 +19,8 @@ jobs:
 
       - uses: astral-sh/setup-uv@v10.4.2
 
+      - name: Lint
+        run: uv run --no-progress ruff check src tests scripts
+
       - name: Test
-        run: uv run --no-progress pytest -q
+        run: uv run --no-progress pytest tests/ --cov=src --cov-report=term

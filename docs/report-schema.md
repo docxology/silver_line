@@ -134,9 +134,11 @@ Ordinary JSON fixture rows require arrays for both `tags` and `evidence` before
 conversion to native frozen label sets. Objects, strings, null, other scalars
 and non-array Python containers raise ValueError at fixture admission, including
 through `artifact_payloads` and `build_artifacts`; object keys and string
-characters cannot become declared labels. Array elements still follow native
-label policy: malformed scalar labels are dropped with notes, and missing
-restraint evidence remains a gap even with a matching release declaration.
+characters cannot become declared labels. Non-scalar array elements such as JSON
+objects or nested arrays raise ValueError at fixture admission. Array elements
+still follow native label policy: malformed scalar labels are dropped with
+notes, and missing restraint evidence remains a gap even with a matching release
+declaration.
 This fixture boundary does not change native source restoration or its
 supported container kinds.
 

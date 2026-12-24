@@ -25,15 +25,28 @@ NONCLAIMS = (
 )
 
 
+def _fixture_label_set(row: dict, field: str) -> frozenset:
+    values = row[field]
+    if not isinstance(values, list):
+        raise ValueError(f"fixture {field} must be an array of labels")
+    for value in values:
+        try:
+            hash(value)
+        except TypeError as exc:
+            raise ValueError(
+                f"fixture {field} array elements must be scalar labels"
+            ) from exc
+    return frozenset(values)
+
+
 def fixture_items(fixture: dict) -> tuple[SuccessionItem, ...]:
     """Admit JSON fixture rows; native snapshots use restore_source instead."""
     if not isinstance(fixture, dict):
         raise ValueError("fixture must be an object")
     items = []
     for row in fixture["items"]:
-        for field in ("tags", "evidence"):
-            if not isinstance(row[field], list):
-                raise ValueError(f"fixture {field} must be an array of labels")
+        tags = _fixture_label_set(row, "tags")
+        evidence = _fixture_label_set(row, "evidence")
         release = row.get("release")
         if release is not None:
             if not isinstance(release, dict):
@@ -50,8 +63,8 @@ def fixture_items(fixture: dict) -> tuple[SuccessionItem, ...]:
             SuccessionItem(
                 description=row["description"],
                 custodian=row["custodian"],
-                tags=frozenset(row["tags"]),
-                evidence=frozenset(row["evidence"]),
+                tags=tags,
+                evidence=evidence,
                 item_id=row["item_id"],
                 release=release,
             )
