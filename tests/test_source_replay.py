@@ -2,6 +2,7 @@
 
 from dataclasses import replace
 import json
+from pathlib import Path
 
 import pytest
 
@@ -268,3 +269,23 @@ def test_unsupported_producer_has_no_arbitrary_object_loading_path():
     snapshot = json.loads(canonical_source(object()))
     with pytest.raises(ValueError, match="unsupported"):
         restore_source(snapshot)
+
+
+def test_claim_ledger_rejected_source_replay_matches_current_codec():
+    root = Path(__file__).resolve().parent.parent
+    lines = (root / "data/claim_ledger.yaml").read_text(encoding="utf-8").splitlines()
+    start = next(
+        i for i, line in enumerate(lines) if line.strip() == "- id: rejected-source-replay"
+    )
+    end = next(
+        (i for i in range(start + 1, len(lines)) if lines[i].startswith("  - id:")),
+        len(lines),
+    )
+    block = "\n".join(lines[start:end])
+    statement = block.split("statement:", 1)[1].split("tier:", 1)[0]
+    evidence = block.split("evidence:", 1)[1].strip().splitlines()[0]
+    assert SOURCE_CODEC in statement
+    assert "evaluator 3.2" in statement
+    assert "tests/test_source_replay.py" in evidence
+    for path in (part.strip() for part in evidence.split(",")):
+        assert (root / path).is_file()

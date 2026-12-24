@@ -291,6 +291,32 @@ def test_artifact_builder_refuses_label_object_keys_before_writing(
 
 
 @pytest.mark.parametrize("field", ["tags", "evidence"])
+@pytest.mark.parametrize("bad_element", [{"nested": 1}, ["nested"]])
+def test_fixture_non_scalar_label_elements_raise_value_error(field, bad_element):
+    fixture = matching_release_fixture()
+    fixture["items"][0][field].append(bad_element)
+    with pytest.raises(ValueError, match=rf"fixture {field}.*scalar"):
+        fixture_items(fixture)
+    with pytest.raises(ValueError, match=rf"fixture {field}.*scalar"):
+        artifact_payloads(fixture)
+
+
+@pytest.mark.parametrize("field", ["tags", "evidence"])
+def test_artifact_builder_refuses_non_scalar_label_elements(tmp_path, field):
+    fixture = matching_release_fixture()
+    fixture["items"][0][field].append({"nested": 1})
+    fixtures = tmp_path / "data/fixtures"
+    fixtures.mkdir(parents=True)
+    (fixtures / "release.json").write_text(json.dumps(fixture), encoding="utf-8")
+
+    with pytest.raises(ValueError, match=rf"fixture {field}.*scalar"):
+        build_artifacts(tmp_path)
+
+    assert not (tmp_path / "data/snapshots").exists()
+    assert not (tmp_path / "data/envelopes").exists()
+
+
+@pytest.mark.parametrize("field", ["tags", "evidence"])
 @pytest.mark.parametrize("malformed", [None, False, 42, "", "\ud800"])
 def test_fixture_arrays_keep_native_malformed_scalar_label_policy(field, malformed):
     fixture = matching_release_fixture()
