@@ -143,7 +143,7 @@ def artifact_payloads(fixture: dict) -> tuple[dict, dict[str, str]]:
     verdict = read_succession(
         items, evaluated_as_of=fixture["review_date"], subject_id=fixture["subject_id"]
     )
-    normalized, _, _ = _prepare(items)
+    normalized, _, _, _ = _prepare(items)
     snapshot_texts = (
         canonical_source(fixture),
         canonical_source(items),

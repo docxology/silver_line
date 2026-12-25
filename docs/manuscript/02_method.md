@@ -10,6 +10,14 @@ declared custodian. A lapse-eligible requirement with missing labels reads
 NEEDS_PROVISION: eligible but not yet declared, not a retention defect.
 Silence is never narrated as a decision.
 
+![The keepsake roster, one sorted row per entry.](../../output/figures/silver_registry.svg){#fig:silver-registry fig-alt="silver_line keepsake registry: one sorted row per keepsake naming its kind, evidence count, and may-lapse flag."}
+
+![The evidence-label surface a successor could inspect, per keepsake.](../../output/figures/silver_evidence_labels.svg){#fig:silver-evidence-labels fig-alt="silver_line required evidence labels: one sorted row per keepsake listing its required evidence labels."}
+
+![The reviewed tag vocabulary next to what the declaration actually uses.](../../output/figures/silver_tag_vocabulary.svg){#fig:silver-tag-vocabulary fig-alt="silver_line tag vocabulary: one row per reviewed tag marked used or unused by the declaration."}
+
+The keepsake roster in [@fig:silver-registry] is the reviewed declaration read against each item. The evidence-label surface in [@fig:silver-evidence-labels] and the reviewed tag vocabulary in [@fig:silver-tag-vocabulary] show the interfaces a reading exposes; they are reading aids over the registry, not evidence that any declared label names something real.
+
 An explicit release supplies the subject ID, exact item ID, declarer,
 declaration date and source reference. Its subject must match the explicit
 reading subject. When applicable lapse policy permits it, the item reads
@@ -25,8 +33,12 @@ source digest. Accepted, rejected and unmatched counts qualify the scope.
 I sort scan sets before emission; required-evidence tuples retain their
 declared sequence. Content-addressed reports and snapshots support exact replay.
 A duplicate item identity rejects the whole scan before unusable declarations
-are discarded. Rejection notes preserve valid supplied IDs, and conflicting
-declarations use canonical content to break identity ties before digesting.
+are discarded; an omitted ID receives a deterministic content-derived identity,
+and a collision between that effective ID and an explicit ID also rejects the
+whole scan. An unsupported non-empty scan input counts as rejected and reads
+PARTIAL rather than EMPTY. Rejection notes preserve valid supplied IDs, and
+conflicting declarations use canonical content to break identity ties before
+digesting.
 
 Before original-source hashing, a native text codec represents surrogate code
 units as integer arrays. Valid Unicode scalar text keeps its canonical bytes.

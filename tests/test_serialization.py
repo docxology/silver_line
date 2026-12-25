@@ -23,18 +23,25 @@ def test_canonical_registry_is_order_independent() -> None:
 
 def test_registry_digest_changes_when_content_changes() -> None:
     altered = SILVER_KEEPSAKES + (
-        SILVER_KEEPSAKES[0].__class__(**{**SILVER_KEEPSAKES[0].__dict__, "id": "zz-alt"}),)
+        SILVER_KEEPSAKES[0].__class__(
+            **{**SILVER_KEEPSAKES[0].__dict__, "id": "zz-alt"}
+        ),
+    )
     assert registry_digest(SILVER_KEEPSAKES) != registry_digest(altered)
 
 
 def test_canonical_verdict_is_deterministic() -> None:
     verdict = SuccessionVerdict(
         VerdictStatus.NEEDS_REWORK,
-        (ProvisionFinding("a", ProvisionStatus.NEEDS_REWORK, ("missing: x",)),
-         ProvisionFinding("b", ProvisionStatus.KEPT, ("present: y",))),
+        (
+            ProvisionFinding("a", ProvisionStatus.NEEDS_REWORK, ("missing: x",)),
+            ProvisionFinding("b", ProvisionStatus.KEPT, ("present: y",)),
+        ),
         (IntakeNote(IntakeDisposition.SET_ASIDE, "set aside"),),
         "2026-08-29",
         "abc",
     )
-    assert canonical_verdict(verdict) == canonical_verdict(replace(verdict, findings=tuple(reversed(verdict.findings))))
+    assert canonical_verdict(verdict) == canonical_verdict(
+        replace(verdict, findings=tuple(reversed(verdict.findings)))
+    )
     assert len(verdict_digest(verdict)) == 64

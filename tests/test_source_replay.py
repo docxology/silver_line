@@ -223,6 +223,27 @@ def test_omitted_id_keeps_content_derived_identity_on_replay():
     assert all(f.item_id.startswith("input-") for f in verdict.findings)
 
 
+def test_omitted_id_fallback_cannot_collide_with_explicit_item_id():
+    omitted = replace(released_item(), item_id="", release=None)
+    fallback = next(
+        f.item_id for f in read(omitted).findings if f.item_id.startswith("input-")
+    )
+    explicit = replace(released_item(), item_id=fallback, release=None)
+    for scan in ([omitted, explicit], [explicit, omitted]):
+        _, verdict = replay(scan)
+        assert verdict.status is VerdictStatus.NEEDS_REWORK
+        assert not verdict.findings
+        assert (verdict.accepted_count, verdict.rejected_count) == (0, 2)
+        assert verdict.reading_scope == "PARTIAL"
+        assert any(
+            "duplicate item_id" in note.note and note.item_id == fallback
+            for note in verdict.intake_notes
+        )
+    assert canonical_verdict(read([omitted, explicit])) == canonical_verdict(
+        read([explicit, omitted])
+    )
+
+
 @pytest.mark.parametrize(
     "snapshot",
     [
@@ -275,7 +296,9 @@ def test_claim_ledger_rejected_source_replay_matches_current_codec():
     root = Path(__file__).resolve().parent.parent
     lines = (root / "data/claim_ledger.yaml").read_text(encoding="utf-8").splitlines()
     start = next(
-        i for i, line in enumerate(lines) if line.strip() == "- id: rejected-source-replay"
+        i
+        for i, line in enumerate(lines)
+        if line.strip() == "- id: rejected-source-replay"
     )
     end = next(
         (i for i in range(start + 1, len(lines)) if lines[i].startswith("  - id:")),

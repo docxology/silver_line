@@ -42,16 +42,16 @@ co-registers opaque envelopes without aggregation and remains outside `LINE_SET`
 - [Golden Line](https://github.com/docxology/golden_line) — the aspiration and horizon registry
 - [Red Line](https://github.com/docxology/red_line) — the cognitive-security registry of self-assessments
 - [White Line](https://github.com/docxology/white_line) — the absence and omission ledger
-- [Violet Line](https://github.com/docxology/violet_line) (private; authorized access only) — the consent ledger of affected parties
+- [Violet Line](https://github.com/docxology/violet_line) — the consent ledger of affected parties
 - [Blue Line](https://github.com/docxology/blue_line) — the stewardship instrument for maintained commitments
 - [Green Line](https://github.com/docxology/green_line) — the capacity-under-development instrument
-- Copper Line (access-dependent) — allocation arithmetic, not custody or succession
-- Iron Line (access-dependent) — scenario-bound recorded recovery comparisons
+- [Copper Line](https://github.com/docxology/copper_line) — allocation arithmetic, not custody or succession
+- [Iron Line](https://github.com/docxology/iron_line) — scenario-bound recorded recovery comparisons
 - [The Line Set](https://github.com/docxology/line_set) — the cross-line set reader holding instruments apart
 - [The Witness Register](https://github.com/docxology/witness_register) — co-registration without aggregation
 
 Source availability is separate from family membership: implementations may
-be optional or access-controlled. A missing source is not a native verdict.
+be optional. A missing source is not a native verdict.
 Silver concerns custody and succession, not Green's learner-owned capacity
 markers, Copper's allocation arithmetic (position 9), or Iron's recorded
 scenario recovery comparisons (position 10). Copper and Iron are stageless.

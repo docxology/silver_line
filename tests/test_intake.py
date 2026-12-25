@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
-from silver_line.enums import IntakeDisposition
+from silver_line.enums import IntakeDisposition, VerdictStatus
 from silver_line.intake import clean_labels, intake, normalize_item
 from silver_line.records import SuccessionItem
+from silver_line.evaluator import read_succession
 
 
 def test_empty_scan_set_fails_closed_with_note() -> None:
@@ -39,8 +40,12 @@ def test_blank_description_is_set_aside() -> None:
 
 
 def test_valid_item_is_accepted() -> None:
-    item = SuccessionItem(description="lab notebooks", custodian="M. Lennon",
-                          tags=frozenset({"record"}), evidence=frozenset({"handoff_note"}))
+    item = SuccessionItem(
+        description="lab notebooks",
+        custodian="M. Lennon",
+        tags=frozenset({"record"}),
+        evidence=frozenset({"handoff_note"}),
+    )
     items, notes = intake(item)
     assert items == (item,)
     assert not notes
@@ -64,3 +69,17 @@ def test_normalize_item_drops_non_text_custodian() -> None:
     assert item is not None
     assert item.custodian == ""
     assert notes
+
+
+def test_unsupported_non_empty_scan_is_rejected_and_not_empty() -> None:
+    iterator = iter(["kept"])
+    for raw in (42, "record", iterator):
+        verdict = read_succession(raw)
+        assert verdict.status is VerdictStatus.OUTSIDE_SCOPE
+        assert (verdict.accepted_count, verdict.rejected_count) == (0, 1)
+        assert verdict.reading_scope == "PARTIAL"
+        assert verdict.intake_notes
+    assert next(iterator) == "kept"
+    absent = read_succession(None)
+    assert (absent.accepted_count, absent.rejected_count) == (0, 0)
+    assert absent.reading_scope == "EMPTY"

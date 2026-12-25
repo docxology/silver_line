@@ -29,8 +29,9 @@ Keep both inventory tables and documented commands current when a script changes
   `build_figures.py` with a `RuntimeError` after the SVGs are written; the
   SVG builds themselves are pure standard library.
 - `gen_formalism_ledger.py` overwrites `data/formalism_claim_ledger.json`
-  from the live manuscript and package. Never hand-edit that file; after a
-  registry or formalism-block change, regenerate, then run
+  from the live manuscript and package; pass `--check` to verify the tracked
+  ledger without writing. Never hand-edit that file; after a registry or
+  formalism-block change, regenerate, then run
   `uv run pytest tests/test_formalism_claim_ledger.py`.
 - That parity test re-implements the ledger derivation independently of the
   generator on purpose. Do not collapse the two into a shared helper: the

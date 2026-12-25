@@ -17,13 +17,16 @@
 ## Verify commands
 
 ```
-uv sync
-uv run pytest tests/ --cov=src --cov-report=term   # cov >= 90
+uv lock --check
+uv sync --locked
 uv run ruff check src tests scripts
+uv run ruff format --check src tests scripts
+uv tool run ty==0.0.90 check src
+uv run python -m silver_line.artifacts --check
+uv run pytest tests/ --cov=src --cov-report=term   # cov >= 90
 uv run python scripts/build_figures.py
 uv run python scripts/gen_formalism_ledger.py
 uv run pytest tests/test_formalism_claim_ledger.py
-uv run python -m silver_line.artifacts --check
 ```
 
 ## Layout

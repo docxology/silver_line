@@ -31,19 +31,19 @@
    "freshness": "active"
   },
   {
-   "claim_id": "def_fail_closed",
+   "claim_id": "prop_fail_closed",
    "kind": "citation",
    "value": "prop:fail-closed",
-   "source": "docs/manuscript/03b_formalism.md: definition block declared with this label",
+   "source": "docs/manuscript/03b_formalism.md: proposition block declared with this label",
    "source_path": "docs/manuscript/03b_formalism.md",
    "source_tier": "manuscript_formalism_block",
    "freshness": "active"
   },
   {
-   "claim_id": "def_lapse_gap",
+   "claim_id": "prop_lapse_gap",
    "kind": "citation",
    "value": "prop:lapse-gap",
-   "source": "docs/manuscript/03b_formalism.md: definition block declared with this label",
+   "source": "docs/manuscript/03b_formalism.md: proposition block declared with this label",
    "source_path": "docs/manuscript/03b_formalism.md",
    "source_tier": "manuscript_formalism_block",
    "freshness": "active"

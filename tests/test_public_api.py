@@ -13,6 +13,7 @@ def test_version_is_a_string() -> None:
 
 def test_version_module_is_the_authority() -> None:
     from silver_line.version import __version__ as v
+
     assert v == silver_line.__version__
 
 

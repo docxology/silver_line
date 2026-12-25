@@ -55,7 +55,7 @@ def _cover_text(
     return (
         f'<text x="{x:g}" y="{y:g}" font-family="Arial, sans-serif" '
         f'font-size="{size}px" font-weight="{weight}" fill="{fill}" '
-        f'text-anchor="{anchor}" letter-spacing="3">{value}</text>'
+        f'text-anchor="{anchor}" letter-spacing="3">{escape(value)}</text>'
     )
 
 

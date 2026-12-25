@@ -14,9 +14,14 @@ ignore keeps disposable renders out of fresh Source archives while the engine's
 authorized stable-local inventory still validates actual local publications.
 TeX intermediates, hydrated markdown, logs and transient validation reports
 remain outside publication evidence. Preserve historical release packets and
-archived metadata at their original versions. Root `CITATION.cff` and
-`CITATION.bib` retain citation metadata; the uncited manuscript declares no
-bibliography.
+archived metadata at their original versions. Root `CITATION.cff` carries the
+current version, verified DOI and repository citation metadata. Root
+`CITATION.bib` is retained unchanged as the historical self-citation byte
+fixture and is not current version or DOI metadata. The uncited manuscript
+declares no bibliography. Historical release gate receipts under
+`docs/releases/*.gates.json` preserve their recorded platform paths
+byte-for-byte; the active-surface local-path guard excludes those immutable
+packets.
 
 Render PDF and HTML from a clean Source checkout registered under a separate
 Git checkout of the [pinned template](development.md#render-and-validate-the-manuscript).

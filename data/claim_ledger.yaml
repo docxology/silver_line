@@ -13,9 +13,12 @@ claims:
   - id: fail-closed-empty
     statement: >
       An empty or wholly malformed scan set produces OUTSIDE_SCOPE or
-      NEEDS_REWORK with intake notes, never a favorable default.
+      NEEDS_REWORK with intake notes, never a favorable default. An
+      unsupported non-empty scan input counts as rejected and reads PARTIAL,
+      never EMPTY. An omitted ID's effective content-derived identity colliding
+      with an explicit declared ID rejects the whole scan.
     tier: executable
-    evidence: tests/test_intake.py, tests/test_evaluator.py
+    evidence: tests/test_intake.py, tests/test_evaluator.py, tests/test_source_replay.py
   - id: registry-digest
     statement: >
       registry_digest pins the exact keepsake content that produced a verdict;

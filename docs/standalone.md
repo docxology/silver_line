@@ -16,6 +16,8 @@ figures remain in Source. Build new PDF and web output locally and qualify it
 against the current source. Preserve [versioned release packets](releases/README.md)
 and their original provenance.
 
-Use [CITATION.cff](../CITATION.cff) or [CITATION.bib](../CITATION.bib) for source
-citation. The manuscript intentionally omits a bibliography and References
-section under its current publication contract.
+Use [CITATION.cff](../CITATION.cff) for current source citation. Root
+[CITATION.bib](../CITATION.bib) is retained unchanged as the historical
+self-citation byte fixture and is not current version or DOI metadata. The
+manuscript intentionally omits a bibliography and References section under its
+current publication contract.

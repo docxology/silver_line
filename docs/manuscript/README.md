@@ -13,14 +13,17 @@ Memory-and-Succession Instrument*. The numbered files render in this order.
 
 [Configuration](config.yaml) sets the paper identity, generated cover,
 geometry, and format selection. Its version must match the package.
-Source citation metadata lives in [CITATION.cff](../../CITATION.cff) and
-[CITATION.bib](../../CITATION.bib). The current paper is uncited and renders
-without a References section.
+Current source citation metadata lives in [CITATION.cff](../../CITATION.cff);
+[CITATION.bib](../../CITATION.bib) is retained unchanged as the historical
+self-citation byte fixture. The current paper is uncited and renders without a
+References section.
 
 The formalism declarations generate `data/formalism_claim_ledger.json`.
 After a declaration or location change, run
 `uv run python scripts/gen_formalism_ledger.py` and
 `uv run pytest tests/test_formalism_claim_ledger.py` from the project root.
+Use `uv run python scripts/gen_formalism_ledger.py --check` to verify the
+tracked ledger without writing.
 
 See the [pinned render workflow](../development.md#render-and-validate-the-manuscript)
 and the [manuscript status](MANUSCRIPT_STATUS.md).

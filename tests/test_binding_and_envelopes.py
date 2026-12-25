@@ -13,9 +13,16 @@ DATA = ROOT / "data"
 #: sibling checkout is present. Siblings are optional; absence is an outcome.
 FROZEN_ENVELOPE_FIELDS = frozenset(
     {
-        "line_id", "native_status", "registry_digest", "registry_version",
-        "report_ref", "review_date", "schema_version", "scope_and_nonclaims",
-        "source_snapshot_refs", "subject_id",
+        "line_id",
+        "native_status",
+        "registry_digest",
+        "registry_version",
+        "report_ref",
+        "review_date",
+        "schema_version",
+        "scope_and_nonclaims",
+        "source_snapshot_refs",
+        "subject_id",
     }
 )
 
@@ -23,7 +30,13 @@ FROZEN_ENVELOPE_FIELDS = frozenset(
 def _sibling_envelope() -> dict | None:
     """Parse a real sibling envelope if present; else return None."""
 
-    candidate = ROOT.parent / "witness_register" / "data" / "envelopes" / "black_line_worked.json"
+    candidate = (
+        ROOT.parent
+        / "witness_register"
+        / "data"
+        / "envelopes"
+        / "black_line_worked.json"
+    )
     if candidate.exists():
         return json.loads(candidate.read_text(encoding="utf-8"))
     return None
@@ -65,10 +78,13 @@ def test_same_subject_envelope_matches_field_set() -> None:
 
 def test_worked_envelope_digest_matches_the_live_registry() -> None:
     from silver_line.serialization import registry_digest
+
     envelope = _json(DATA / "envelopes" / "silver_line_worked.json")
-    assert envelope["registry_digest"] == registry_digest(__import__(
-        "silver_line.registry", fromlist=["SILVER_KEEPSAKES"]
-    ).SILVER_KEEPSAKES)
+    assert envelope["registry_digest"] == registry_digest(
+        __import__(
+            "silver_line.registry", fromlist=["SILVER_KEEPSAKES"]
+        ).SILVER_KEEPSAKES
+    )
 
 
 def test_envelopes_carry_scope_and_nonclaims() -> None:

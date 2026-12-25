@@ -71,8 +71,8 @@ endings, so LF and CRLF representations can compare equal. Use the
   represents a registry rule.
 - [Formalism](../../src/silver_line/formalism.py) scans the manuscript through
   [the ledger script](../../scripts/gen_formalism_ledger.py) to derive the
-  formalism ledger. Use [the manuscript instructions](../manuscript/AGENTS.md)
-  to maintain it.
+  formalism ledger; pass `--check` to compare without writing. Use
+  [the manuscript instructions](../manuscript/AGENTS.md) to maintain it.
 - The delivered envelopes use `line.report-envelope/1.0`. Consumers read the
   native report schema and keep its subject, scope, and source identities.
   This repository prepares its local [binding and envelope artifacts](../standalone.md).

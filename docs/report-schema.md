@@ -10,9 +10,10 @@ The native markers are `silver.evaluator/3.2` and `silver.registry/3.0`;
 the distribution is independently versioned from these contracts.
 Evaluator 3.2 introduces the explicitly versioned `silver.source/1` codec,
 separates source replay from JSON fixture admission, and counts duplicate usable
-declared IDs rather than diagnostic hashes. Registry content and the verdict
-field set do not change. Earlier reports retain their original producer
-identity; current report bytes are not historical reproductions.
+declared IDs and effective omitted-ID assignments rather than invalid
+diagnostic hashes. Registry content and the verdict field set do not change.
+Earlier reports retain their original producer identity; current report bytes
+are not historical reproductions.
 
 ## Historical identities
 
@@ -44,13 +45,18 @@ Duplicate usable declared IDs are checked across the original SuccessionItem
 declarations, including those whose descriptions are unusable. A usable declared
 ID is nonempty scalar text with no surrounding whitespace. The whole scan is
 rejected on duplicates, and valid declared IDs remain in rejection notes.
-Diagnostic `input-<hash>` identities for invalid or omitted IDs do not enter this
-check; the prefix is not reserved against a real declared ID. Omitted IDs still
-receive deterministic content-derived identities during evaluator preparation.
-Normalized rows sort by ID and canonical content. Original root succession scans
-also retain order-insensitive multiset identity across single-item, list, tuple,
-set and frozenset syntax. Nested ordered values and container kinds are retained;
-root scan permutation therefore does not change complete report identity.
+Omitted IDs on accepted declarations receive deterministic content-derived
+effective identities during evaluator preparation. A collision between an
+effective assigned ID and an explicit declared ID, or between two omitted
+assignments, rejects the whole scan. Diagnostic `input-<hash>` identities for
+invalid IDs on rejected declarations are not effective assigned IDs and do not
+enter this check; the prefix is not reserved otherwise. An unsupported
+non-empty scan input counts as rejected and reads PARTIAL rather than EMPTY;
+absent and empty scans read EMPTY. Normalized rows sort by ID and canonical
+content. Original root succession scans also retain order-insensitive multiset
+identity across single-item, list, tuple, set and frozenset syntax. Nested
+ordered values and container kinds are retained; root scan permutation
+therefore does not change complete report identity.
 
 ## Current release contract
 

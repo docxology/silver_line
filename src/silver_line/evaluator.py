@@ -48,12 +48,15 @@ def _prepare(raw_items: object):
         raw_items = (raw_items,)
     if not isinstance(raw_items, (list, tuple, set, frozenset)):
         items, notes = intake(raw_items)
-        return items, list(notes), 0
+        rejected = 0 if raw_items is None else 1
+        return items, list(notes), rejected, ()
     items = []
     notes = []
+    assigned_ids: list[str] = []
     for raw in raw_items:
         fallback_id = _item_id(raw)
-        if isinstance(raw, SuccessionItem) and raw.item_id == "":
+        omitted_id = isinstance(raw, SuccessionItem) and raw.item_id == ""
+        if omitted_id:
             raw = replace(raw, item_id=fallback_id)
         item, item_notes = normalize_item(raw)
         item_id = item.item_id if item else fallback_id
@@ -68,6 +71,8 @@ def _prepare(raw_items: object):
             items.append(
                 replace(item, tags=tags & KEEPSAKE_TAG_VOCABULARY, evidence=evidence)
             )
+            if omitted_id:
+                assigned_ids.append(item_id)
     if not items:
         notes.append(
             IntakeNote(
@@ -81,6 +86,7 @@ def _prepare(raw_items: object):
         ),
         notes,
         len(raw_items) - len(items),
+        tuple(sorted(assigned_ids)),
     )
 
 
@@ -204,7 +210,7 @@ def _read(
     ):
         raise ValueError("subject_id must be nonblank canonical text")
     source_digest = digest_text(canonical_source(raw_items))
-    items, notes, rejected = _prepare(raw_items)
+    items, notes, rejected, assigned_ids = _prepare(raw_items)
     declaration_digest = digest_text(canonical_json([item_snapshot(i) for i in items]))
     error = registry_shape_error(keepsakes)
     digest = "" if error else registry_digest(keepsakes)
@@ -214,6 +220,7 @@ def _read(
         if isinstance(scan, (list, tuple, set, frozenset))
         else Counter()
     )
+    id_counts.update(assigned_ids)
     duplicate_ids = sorted(item_id for item_id, count in id_counts.items() if count > 1)
     if duplicate_ids:
         notes.extend(

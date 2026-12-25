@@ -10,21 +10,24 @@ Install librsvg's `rsvg-convert` for figure generation and tests
 `SILVER_LINE_RSVG_CONVERT` can point to an alternate executable.
 
 ```bash
-uv sync
-uv run pytest tests/ --cov=src --cov-report=term
+uv lock --check
+uv sync --locked
 uv run ruff check src tests scripts
+uv run ruff format --check src tests scripts
+uv tool run ty==0.0.90 check src
+uv run python -m silver_line.artifacts --check
+uv run pytest tests/ --cov=src --cov-report=term
 uv run python scripts/build_figures.py
 uv run python scripts/gen_formalism_ledger.py
 uv run pytest tests/test_formalism_claim_ledger.py
-uv run python -m silver_line.artifacts --check
-uv tool run ty==0.0.90 check src
 ```
 
 The native suite enforces the configured 90% coverage floor. The
 [usage guide](usage.md) gives executable examples. The fixture check compares the regenerated reports, snapshots, and
 envelopes as UTF-8 text for the current cohort.
 Run generators in a disposable Git checkout when checking reproducibility of
-tracked files.
+tracked files. CI runs the locked sync, lint, formatting, pinned type check,
+native artifact check and test gates across Python 3.11 through 3.15.
 
 ## Invariants
 
@@ -55,13 +58,18 @@ the explicitly versioned `silver.source/1` representation. The dedicated
 Use explicit opaque item IDs for ongoing custody records. Omitted IDs receive
 source-content IDs for compatibility, so changing the source changes that ID.
 Duplicate usable declared IDs (even on unusable descriptions) reject the entire
-scan before records are discarded. Invalid-ID diagnostic hashes do not
-participate in that check. Rejected item notes preserve valid supplied IDs.
-Conflicting declarations sort by ID and canonical content, so rejection
-reports are deterministic too. Input
-containers otherwise have scan-set semantics. Findings sort by item and
-keepsake ID, notes by item/disposition/text, labels as sets. Required-evidence
-tuples preserve their declared sequence, which is included in registry identity.
+scan before records are discarded. An omitted ID on an accepted declaration
+receives a deterministic content-derived effective ID; a collision between
+that effective ID and an explicit declared ID (or another omitted assignment)
+also rejects the entire scan. Invalid-ID diagnostic hashes are not effective
+assigned IDs and do not participate in that check. Rejected item notes preserve
+valid supplied IDs. Conflicting declarations sort by ID and canonical content,
+so rejection reports are deterministic too. An unsupported non-empty scan input
+counts as rejected and reads PARTIAL rather than EMPTY; an absent or empty scan
+reads EMPTY. Input containers otherwise have scan-set semantics. Findings sort
+by item and keepsake ID, notes by item/disposition/text, labels as sets.
+Required-evidence tuples preserve their declared sequence, which is included in
+registry identity.
 The review date is never the clock date, evidence freshness, or a next-review
 date; `last_reviewed` remains only a declared evidence label.
 

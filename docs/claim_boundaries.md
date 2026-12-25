@@ -30,7 +30,10 @@ digests, evaluator and registry revisions, review date and qualified scope.
 An omitted date is explicitly UNDATED, and an omitted subject is UNSPECIFIED;
 neither may be published in an envelope. I report accepted, rejected and
 unmatched item counts. KEPT on a PARTIAL reading describes only its matched
-accepted declarations. Unsupported or unmatched items have not been cleared.
+accepted declarations. An unsupported non-empty scan input is rejected and
+reads PARTIAL, never EMPTY; a collision with an omitted ID's effective
+identity rejects the whole scan. Unsupported or unmatched items have not been
+cleared.
 
 Malformed text is not evidence: descriptions and IDs containing surrogate code
 units are set aside, malformed labels are dropped, and malformed custodians

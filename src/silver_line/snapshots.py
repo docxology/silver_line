@@ -100,8 +100,10 @@ def _restore_value(value: object) -> object:
     if type(kind) is not str:
         raise ValueError("invalid Silver source kind")
     if kind == "text-code-units":
-        if type(payload) is not list or not payload or any(
-            type(p) is not int or not 0 <= p <= 0x10FFFF for p in payload
+        if (
+            type(payload) is not list
+            or not payload
+            or any(type(p) is not int or not 0 <= p <= 0x10FFFF for p in payload)
         ):
             raise ValueError("invalid Silver source text-code-units")
         code_units = cast(list[int], payload)
