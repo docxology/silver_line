@@ -316,6 +316,73 @@ def test_artifact_builder_refuses_non_scalar_label_elements(tmp_path, field):
     assert not (tmp_path / "data/envelopes").exists()
 
 
+@pytest.mark.parametrize(
+    "bad_root, expected",
+    [
+        ({}, "supply an items array"),
+        ({"items": "not-a-list"}, "items must be an array"),
+        ({"items": None}, "items must be an array"),
+        ({"items": {"description": "d"}}, "items must be an array"),
+    ],
+)
+def test_fixture_items_rejects_malformed_item_containers(bad_root, expected):
+    with pytest.raises(ValueError, match=expected):
+        fixture_items(bad_root)
+    with pytest.raises(ValueError, match=expected):
+        artifact_payloads(bad_root)
+
+
+@pytest.mark.parametrize("bad_row", [None, "row", 42, ["d"]])
+def test_fixture_items_rejects_non_object_rows(bad_row):
+    fixture = matching_release_fixture()
+    fixture["items"] = [bad_row]
+    with pytest.raises(ValueError, match="item 0 must be an object"):
+        fixture_items(fixture)
+    with pytest.raises(ValueError, match="item 0 must be an object"):
+        artifact_payloads(fixture)
+
+
+@pytest.mark.parametrize(
+    "field", ["description", "custodian", "tags", "evidence", "item_id"]
+)
+def test_fixture_items_rejects_missing_row_fields(field):
+    fixture = matching_release_fixture()
+    del fixture["items"][0][field]
+    with pytest.raises(ValueError, match=rf"item 0 must supply {field}"):
+        fixture_items(fixture)
+    with pytest.raises(ValueError, match=rf"item 0 must supply {field}"):
+        artifact_payloads(fixture)
+
+
+@pytest.mark.parametrize("field", ["review_date", "subject_id"])
+def test_artifact_payloads_rejects_missing_fixture_fields(field):
+    fixture = matching_release_fixture()
+    del fixture[field]
+    with pytest.raises(ValueError, match=rf"fixture must supply {field}"):
+        artifact_payloads(fixture)
+
+
+@pytest.mark.parametrize(
+    "shape",
+    [
+        {"items": "not-a-list"},
+        {"items": [None]},
+        {"items": [{}]},
+    ],
+)
+def test_artifact_builder_refuses_malformed_fixture_structure(tmp_path, shape):
+    fixtures = tmp_path / "data/fixtures"
+    fixtures.mkdir(parents=True)
+    (fixtures / "malformed.json").write_text(json.dumps(shape), encoding="utf-8")
+
+    with pytest.raises(ValueError):
+        build_artifacts(tmp_path)
+
+    assert not (tmp_path / "data/snapshots").exists()
+    assert not (tmp_path / "data/envelopes").exists()
+    assert not (tmp_path / "data/reports").exists()
+
+
 @pytest.mark.parametrize("field", ["tags", "evidence"])
 @pytest.mark.parametrize("malformed", [None, False, 42, "", "\ud800"])
 def test_fixture_arrays_keep_native_malformed_scalar_label_policy(field, malformed):

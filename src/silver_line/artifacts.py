@@ -25,6 +25,9 @@ NONCLAIMS = (
 )
 
 
+FIXTURE_ROW_FIELDS = ("description", "custodian", "tags", "evidence", "item_id")
+
+
 def _fixture_label_set(row: dict, field: str) -> frozenset:
     values = row[field]
     if not isinstance(values, list):
@@ -43,8 +46,18 @@ def fixture_items(fixture: dict) -> tuple[SuccessionItem, ...]:
     """Admit JSON fixture rows; native snapshots use restore_source instead."""
     if not isinstance(fixture, dict):
         raise ValueError("fixture must be an object")
+    if "items" not in fixture:
+        raise ValueError("fixture must supply an items array")
+    rows = fixture["items"]
+    if not isinstance(rows, list):
+        raise ValueError("fixture items must be an array of objects")
     items = []
-    for row in fixture["items"]:
+    for index, row in enumerate(rows):
+        if not isinstance(row, dict):
+            raise ValueError(f"fixture item {index} must be an object")
+        for field in FIXTURE_ROW_FIELDS:
+            if field not in row:
+                raise ValueError(f"fixture item {index} must supply {field}")
         tags = _fixture_label_set(row, "tags")
         evidence = _fixture_label_set(row, "evidence")
         release = row.get("release")
@@ -124,6 +137,9 @@ def artifact_payloads(fixture: dict) -> tuple[dict, dict[str, str]]:
     if not isinstance(fixture, dict):
         raise ValueError("fixture must be an object")
     items = fixture_items(fixture)
+    for field in ("review_date", "subject_id"):
+        if field not in fixture:
+            raise ValueError(f"fixture must supply {field}")
     verdict = read_succession(
         items, evaluated_as_of=fixture["review_date"], subject_id=fixture["subject_id"]
     )

@@ -10,6 +10,7 @@ import os
 import subprocess
 from collections.abc import Callable
 from pathlib import Path
+from xml.sax.saxutils import escape
 
 from ..enums import KeepKind
 from ..records import Keepsake
@@ -187,13 +188,13 @@ def _svg(title: str, rows: list[str]) -> str:
     lines = [
         '<svg xmlns="http://www.w3.org/2000/svg" width="720" '
         f'height="{40 * (len(rows) + 2)}">',
-        f"<title>{title}</title>",
-        f'<text x="16" y="24" font-family="monospace" font-size="14">{title}</text>',
+        f"<title>{escape(title)}</title>",
+        f'<text x="16" y="24" font-family="monospace" font-size="14">{escape(title)}</text>',
     ]
     for index, row in enumerate(rows):
         lines.append(
             f'<text x="24" y="{52 + 40 * index}" font-family="monospace" '
-            f'font-size="12">{row}</text>'
+            f'font-size="12">{escape(row)}</text>'
         )
     lines.append("</svg>")
     return "\n".join(lines)

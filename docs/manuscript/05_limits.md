@@ -18,7 +18,7 @@ evidence or trustworthy content. Full replay requires retained original
 declarations; normalized accepted rows alone cannot reproduce rejections.
 Native snapshots are not a general serializer for arbitrary Python producers.
 
-The manuscript configuration records an earlier source archive DOI. Cite this
-source edition by repository and version. The publication guide in
-`docs/publication.md` describes verification for source archives and separately
-rendered manuscripts.
+The verified source archive for version 0.5.0 is the Zenodo source ZIP at
+<https://doi.org/10.5281/zenodo.24124425>; it contains the v0.5.0 source ZIP,
+not a standalone manuscript. The publication guide in `docs/publication.md`
+describes verification for source archives and separately rendered manuscripts.
