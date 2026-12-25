@@ -2,18 +2,27 @@
 
 from __future__ import annotations
 
+import json
 import os
 import shutil
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from silver_line.figures.build import (
     COVER_FIGURE,
     FIGURES,
     build_all,
+    build_evidence_figure,
+    build_family_figure,
     build_figure,
+    build_registry_figure,
+    build_vocabulary_figure,
     figure_registry,
     rasterize_cover,
 )
+from silver_line.records import Keepsake
+
+ROOT = Path(__file__).resolve().parent.parent
 
 
 def test_build_all_writes_sorted_deterministic_svgs(tmp_path: Path) -> None:
@@ -64,3 +73,33 @@ def test_cover_rasterizes_deterministically(tmp_path: Path) -> None:
     first = rasterize_cover(build_figure(COVER_FIGURE, tmp_path / "a").parent)
     second = rasterize_cover(build_figure(COVER_FIGURE, tmp_path / "b").parent)
     assert first.read_bytes() == second.read_bytes()
+
+
+def test_tracked_figures_match_live_builders(tmp_path: Path) -> None:
+    output = ROOT / "output" / "figures"
+    build_all(tmp_path)
+    for name in FIGURES:
+        built = (tmp_path / f"{name}.svg").read_text(encoding="utf-8")
+        tracked = (output / f"{name}.svg").read_text(encoding="utf-8")
+        assert built == tracked, f"stale tracked figure: output/figures/{name}.svg"
+
+    expected = json.dumps(figure_registry(), indent=2, sort_keys=True) + "\n"
+    tracked_registry = (output / "figure_registry.json").read_text(encoding="utf-8")
+    assert expected == tracked_registry, "stale tracked output/figures/figure_registry.json"
+
+
+def test_builders_escape_xml_metacharacters() -> None:
+    keepsake = Keepsake(
+        "review&entrust",
+        "title <tag>",
+        "wire",
+        frozenset({"record"}),
+        ("a&b", "<x>", "c>d"),
+    )
+    for builder in (
+        build_registry_figure,
+        build_family_figure,
+        build_evidence_figure,
+        build_vocabulary_figure,
+    ):
+        ET.fromstring(builder((keepsake,)))

@@ -21,6 +21,7 @@
     "review gaps"
   ],
   "related_identifiers": [
+    {"identifier": "10.5281/zenodo.24124425", "relation": "references", "scheme": "doi"},
     {"identifier": "10.5281/zenodo.24069439", "relation": "references", "scheme": "doi"},
     {"identifier": "10.5281/zenodo.22833486", "relation": "references", "scheme": "doi"},
     {
@@ -39,5 +40,5 @@
       "scheme": "url"
     }
   ],
-  "notes": "A custody-and-succession instrument in the current Line Set declaration; its colorless Main reader holds the native instruments apart, and Witness remains outside LINE_SET. Copper records allocation arithmetic; Iron records scenario-bound recovery comparisons; neither replaces Silver custody declarations. Source availability is access-dependent. Previously verified source archive: 0.4.0, DOI 10.5281/zenodo.24069439; identifies that source ZIP only, not a standalone manuscript. DOI 10.5281/zenodo.22833486 remains an earlier historical archive reference. This metadata cites later source through its repository until that exact edition/object is independently verified. Any GitHub Release and existing public Zenodo hook use require actual owner authority; verify resulting archives under docs/publication.md without guessing identifiers or amending immutable tags."
+  "notes": "A custody-and-succession instrument in the current Line Set declaration; its colorless Main reader holds the native instruments apart, and Witness remains outside LINE_SET. Copper records allocation arithmetic; Iron records scenario-bound recovery comparisons; neither replaces Silver custody declarations. Source availability is access-dependent. Verified source archive: 0.5.0, DOI 10.5281/zenodo.24124425; identifies the 0.5.0 source ZIP (142 files matching the v0.5.0 tag) only, not a standalone manuscript. Previously verified source archive: 0.4.0, DOI 10.5281/zenodo.24069439. DOI 10.5281/zenodo.22833486 remains an earlier historical working-paper reference. Cite the verified 0.5.0 source ZIP as described in docs/publication.md. Any GitHub Release and existing public Zenodo hook use require actual owner authority; verify resulting archives under docs/publication.md without guessing identifiers or amending immutable tags."
 }
