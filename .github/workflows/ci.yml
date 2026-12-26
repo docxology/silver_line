@@ -48,3 +48,15 @@ jobs:
 
       - name: Test
         run: uv run --no-sync --no-progress pytest tests/ --cov=src --cov-report=term
+
+  gate:
+    # Branch protection requires the status check context named "test"; the
+    # matrix job above reports per-Python contexts, so aggregate them here.
+    name: test
+    needs: [test]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require every matrix test job to succeed
+        run: |
+          test "${{ needs.test.result }}" = "success"
