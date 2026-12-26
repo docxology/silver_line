@@ -3,7 +3,8 @@
 Manuscript sources live in `docs/manuscript/`:
 
 - `config.yaml` — paper metadata (`paper.title`, `paper.version`, `authors`, `files`)
-- `references.bib` — bibliography
+- `references.bib` — metadata-only bibliography retained for the
+  repository standard; the manuscript is uncited and does not render it
 - sections listed in `files`
 - `figures/` — figure assets or registry
 

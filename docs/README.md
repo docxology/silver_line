@@ -1,5 +1,8 @@
 # Silver Line documentation
 
+See the [complete documentation index](documentation-index.md) for every
+maintained page.
+
 Silver Line reads declared provision for what is kept, entrusted, or allowed to
 lapse. A reading records declaration coverage and gaps at its stated review
 date. The [claim boundaries](claim_boundaries.md) companion explains what this

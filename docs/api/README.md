@@ -1,5 +1,8 @@
 # Silver Line interfaces
 
+The generated symbol index is [index.md](index.md); regenerate it with
+`python scripts/build_api_docs.py --write` and verify with `--check`.
+
 Use `silver_line` to read a declared succession picture and retain its
 evidence for replay. Start with [a dated reading](../usage.md) and follow the
 [claim boundaries](../claim_boundaries.md) when interpreting its verdict.

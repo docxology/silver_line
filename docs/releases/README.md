@@ -2,7 +2,8 @@
 
 ## v0.5.0
 
-The [GitHub release](https://github.com/docxology/silver_line/releases/tag/v0.5.0)
+See the [v0.5.0 notes](v0.5.0.md). The
+[GitHub release](https://github.com/docxology/silver_line/releases/tag/v0.5.0)
 and [verified source ZIP](https://doi.org/10.5281/zenodo.24124425) identify
 [tagged source `9e67b9a`](https://github.com/docxology/silver_line/tree/9e67b9a2be33376f4337ab936e0e3d69dc74507a).
 The [tagged CI run](https://github.com/docxology/silver_line/actions/runs/42952001416)

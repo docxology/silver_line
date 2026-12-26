@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+- Complete the repository-standard surfaces: generated `docs/api/index.md`
+  checked by `scripts/build_api_docs.py --check`, a complete documentation
+  index, canonical codemeta and MIT pyproject metadata, and standards-aligned
+  repository-standard/profile references.
+- Retain `docs/manuscript/references.bib` as metadata-only for the repository
+  standard; the manuscript remains uncited and renders no References section.
+
 ## 0.5.0 — 2026-11-09
 
 - Remove the uncited references carrier and bibliography declaration rather

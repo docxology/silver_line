@@ -17,6 +17,7 @@ user-facing inventory and must match this directory.
 
 | Script | Delegates to | Writes |
 |---|---|---|
+| `build_api_docs.py` | `silver_line.apidocs`: `write_api_index`, `check_api_index` | `docs/api/index.md` |
 | `build_figures.py` | `silver_line.figures.build`: `build_all`, `figure_registry`, `rasterize_cover` | `output/figures/*.svg`, `output/figures/silver_line_cover.png`, `output/figures/figure_registry.json` |
 | `gen_formalism_ledger.py` | `silver_line.formalism`: `generate` | `data/formalism_claim_ledger.json` |
 
