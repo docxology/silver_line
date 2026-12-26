@@ -1,5 +1,7 @@
 # Changelog
 
+## [Unreleased]
+
 ## 0.5.0 — 2026-11-09
 
 - Remove the uncited references carrier and bibliography declaration rather

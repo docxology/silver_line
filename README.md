@@ -57,3 +57,11 @@ markers, Copper's allocation arithmetic (position 9), or Iron's recorded
 scenario recovery comparisons (position 10). Copper and Iron are stageless.
 Consult the current declaration for membership rather than treating this
 orientation as a separately versioned family count.
+
+## Tests
+
+Run the test suite and publication checks from [docs/verification.md](docs/verification.md).
+
+## License and citation
+
+Released under the MIT License (`LICENSE`). Cite via [`CITATION.cff`](CITATION.cff).
