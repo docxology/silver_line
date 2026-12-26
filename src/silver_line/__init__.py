@@ -28,7 +28,8 @@ from .serialization import (
     verdict_digest,
 )
 from .snapshots import SOURCE_CODEC, canonical_source, restore_source
-from .version import __version__
+
+__version__ = "0.5.0"
 
 QUESTION = "What do I keep, and how does it outlive me?"
 JOB = (
