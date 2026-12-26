@@ -16,7 +16,9 @@ geometry, and format selection. Its version must match the package.
 Current source citation metadata lives in [CITATION.cff](../../CITATION.cff);
 [CITATION.bib](../../CITATION.bib) is retained unchanged as the historical
 self-citation byte fixture. The current paper is uncited and renders without a
-References section.
+References section. [references.bib](references.bib) is retained only as
+non-empty metadata bibliography for the docxology public-repository standard;
+it is not listed in config.yaml `files` and is not rendered.
 
 The formalism declarations generate `data/formalism_claim_ledger.json`.
 After a declaration or location change, run

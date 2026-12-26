@@ -46,6 +46,9 @@ jobs:
       - name: Check native artifacts
         run: uv run --no-sync --no-progress python -m silver_line.artifacts --check
 
+      - name: Check API docs
+        run: uv run --no-sync --no-progress python scripts/build_api_docs.py --check
+
       - name: Test
         run: uv run --no-sync --no-progress pytest tests/ --cov=src --cov-report=term
 
