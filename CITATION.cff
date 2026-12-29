@@ -1,15 +1,12 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite it as below."
+message: "Cite this development version with its exact Git revision. The referenced DOIs identify earlier editions."
 title: silver_line
 authors:
   - family-names: Friedman
     given-names: Daniel Ari
     orcid: "https://orcid.org/0000-0001-6232-9096"
-version: 0.5.0
-date-released: "2026-11-09"
+version: 2026.12.29
 identifiers:
-  - type: doi
-    value: "10.5281/zenodo.24124425"
   - type: url
     value: "https://github.com/docxology/silver_line"
 license: MIT
@@ -17,6 +14,15 @@ abstract: "A memory-and-succession line: what is preserved, what is entrusted to
 repository-code: "https://github.com/docxology/silver_line"
 url: "https://github.com/docxology/silver_line"
 references:
+  - type: software
+    title: silver_line
+    version: "0.5.0"
+    date-released: "2026-11-09"
+    authors:
+      - family-names: Friedman
+        given-names: Daniel Ari
+    doi: "10.5281/zenodo.24124425"
+    notes: "Verified source ZIP for version 0.5.0."
   - type: software
     title: "The Silver Line: A Memory-and-Succession Instrument"
     version: "0.4.0"

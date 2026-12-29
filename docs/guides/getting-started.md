@@ -1,6 +1,6 @@
 # Getting started
 
-Silver Line v0.5.0 by Daniel Ari Friedman. Verified v0.5.0 source archive · Publication and citation guide
+Silver Line v2026.12.29 by Daniel Ari Friedman. Verified v0.5.0 source archive · Publication and citation guide
 
 ## Run the local checks
 

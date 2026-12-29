@@ -3,7 +3,7 @@
   "@type": "SoftwareSourceCode",
   "name": "silver_line",
   "description": "A memory-and-succession line: what is preserved, what is entrusted to whom, what is allowed to lapse.",
-  "version": "0.5.0",
+  "version": "2026.12.29",
   "license": "https://spdx.org/licenses/MIT",
   "codeRepository": "https://github.com/docxology/silver_line",
   "author": [
@@ -13,5 +13,5 @@
       "familyName": "Friedman"
     }
   ],
-  "datePublished": "2026-11-09"
+  "dateModified": "2026-12-29"
 }

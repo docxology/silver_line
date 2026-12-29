@@ -29,7 +29,7 @@ from .serialization import (
 )
 from .snapshots import SOURCE_CODEC, canonical_source, restore_source
 
-__version__ = "0.5.0"
+__version__ = "2026.12.29"
 
 QUESTION = "What do I keep, and how does it outlive me?"
 JOB = (
