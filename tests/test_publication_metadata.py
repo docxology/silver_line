@@ -8,7 +8,8 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CURRENT_DOI = "10.5281/zenodo.24124425"
+ARCHIVED_VERSION = "0.5.0"
+ARCHIVED_DOI = "10.5281/zenodo.24124425"
 PREVIOUS_DOI = "10.5281/zenodo.24069439"
 EARLIER_DOI = "10.5281/zenodo.22833486"
 HISTORICAL_CITATION_BIB = (
@@ -58,7 +59,13 @@ def test_current_and_historical_doi_metadata_agree() -> None:
     from silver_line.version import __version__
 
     citation = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
-    assert re.search(rf'- type: doi\n\s+value: "{re.escape(CURRENT_DOI)}"', citation)
+    current, references = citation.split("references:", 1)
+    assert ARCHIVED_DOI not in current
+    assert "date-released:" not in current
+    archive = references.split("  - type: software")[1]
+    assert f'version: "{ARCHIVED_VERSION}"' in archive
+    assert 'date-released: "2026-11-09"' in archive
+    assert f'doi: "{ARCHIVED_DOI}"' in archive
     assert PREVIOUS_DOI in citation
     assert EARLIER_DOI in citation
 
@@ -68,20 +75,24 @@ def test_current_and_historical_doi_metadata_agree() -> None:
         for item in zenodo["related_identifiers"]
         if item.get("scheme") == "doi"
     }
-    assert {CURRENT_DOI, PREVIOUS_DOI, EARLIER_DOI} <= related
+    assert {ARCHIVED_DOI, PREVIOUS_DOI, EARLIER_DOI} <= related
 
     config = (ROOT / "docs/manuscript/config.yaml").read_text(encoding="utf-8")
     archived_version = re.search(r'^  archived_version: "([^"]+)"$', config, re.M)
     archived_doi = re.search(r'^  archived_version_doi: "([^"]+)"$', config, re.M)
     previous_doi = re.search(r'^  previous_version_doi: "([^"]+)"$', config, re.M)
-    assert archived_version is not None and archived_version.group(1) == __version__
-    assert archived_doi is not None and archived_doi.group(1) == CURRENT_DOI
+    assert (
+        archived_version is not None and archived_version.group(1) == ARCHIVED_VERSION
+    )
+    assert ARCHIVED_VERSION != __version__
+    assert 'release_status: "unreleased"' in config
+    assert archived_doi is not None and archived_doi.group(1) == ARCHIVED_DOI
     assert previous_doi is not None and previous_doi.group(1) == PREVIOUS_DOI
 
     publication = (ROOT / "docs/publication.md").read_text(encoding="utf-8")
-    for doi in (CURRENT_DOI, PREVIOUS_DOI, EARLIER_DOI):
+    for doi in (ARCHIVED_DOI, PREVIOUS_DOI, EARLIER_DOI):
         assert doi in publication
-    assert CURRENT_DOI in (ROOT / "README.md").read_text(encoding="utf-8")
+    assert ARCHIVED_DOI in (ROOT / "README.md").read_text(encoding="utf-8")
 
 
 def test_citation_bib_is_the_retained_historical_self_citation_fixture() -> None:
@@ -126,9 +137,9 @@ def test_codemeta_matches_release_metadata() -> None:
         "A memory-and-succession line: what is preserved, what is entrusted to "
         "whom, what is allowed to lapse."
     )
-    assert meta["datePublished"] == "2026-11-09"
+    assert "datePublished" not in meta
     assert "dateCreated" not in meta
-    assert "dateModified" not in meta
+    assert meta["dateModified"] == "-".join(__version__.split(".")[:3])
     assert "Apache" not in json.dumps(meta)
     assert "compliance-" not in json.dumps(meta)
 

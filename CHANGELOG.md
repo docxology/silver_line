@@ -9,6 +9,12 @@
 - Retain `docs/manuscript/references.bib` as metadata-only for the repository
   standard; the manuscript remains uncited and renders no References section.
 
+## [2026.12.29] (planned)
+
+### Changed
+
+- Use calendar versions in the form `YYYY.MM.DD`, with an optional same-day revision. Earlier release identifiers remain unchanged.
+
 ## 0.5.0 — 2026-11-09
 
 - Remove the uncited references carrier and bibliography declaration rather

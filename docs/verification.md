@@ -18,7 +18,7 @@ uv run python -m pytest -q
 | Formalism ledger | `uv run python scripts/gen_formalism_ledger.py --check` |
 | Manuscript sources | files listed in `docs/manuscript/config.yaml` exist, are non-empty, and contain no unresolved placeholders |
 | Documentation | `docs/` pages and local links resolve |
-| Versioning | version `0.5.0` is consistent across metadata files |
+| Versioning | check that `2026.12.29` is consistent across metadata files |
 
 ## Expected results
 

@@ -4,7 +4,8 @@ I release source only after the [development checks](development.md) pass, figur
 formalism ledgers regenerate, reports and envelopes replay, and an independent
 read-only audit checks the complete diff against the review packet.
 
-Behavior changes require at least a minor version increment. Synchronize
+For new development I use a calendar date and increment the same-day revision
+for subsequent changes. Synchronize
 pyproject.toml, the package version, CITATION.cff, .zenodo.json and the manuscript
 configuration. Regenerate version-bearing artifacts, update CHANGELOG.md and
 write a dated release packet with current gate results and artifact hashes.
@@ -15,7 +16,8 @@ authorized stable-local inventory still validates actual local publications.
 TeX intermediates, hydrated markdown, logs and transient validation reports
 remain outside publication evidence. Preserve historical release packets and
 archived metadata at their original versions. Root `CITATION.cff` carries the
-current version, verified DOI and repository citation metadata. Root
+development version and repository URL. Its references preserve the verified
+DOI and publication date for v0.5.0. Root
 `CITATION.bib` is retained unchanged as the historical self-citation byte
 fixture and is not current version or DOI metadata. The uncited manuscript
 declares no bibliography. Historical release gate receipts under
