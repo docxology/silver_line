@@ -56,7 +56,8 @@ claims:
     statement: >
       Both synthetic envelopes regenerate from distinct fixtures and
       content-addressed reports and snapshots; every envelope field has a
-      negative control. Formalism label parity alone is not semantic proof.
+      negative control. A conflicting existing report or snapshot leaves the
+      prior output tree intact. Formalism label parity alone is not semantic proof.
     tier: executable
     evidence: tests/test_review_acceptance.py
   - id: explicit-fixture-release
