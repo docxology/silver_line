@@ -734,6 +734,9 @@ def test_artifact_store_real_files_and_drift_controls(tmp_path):
     outputs = build_artifacts(tmp_path)
     assert outputs == build_artifacts(tmp_path, check=True)
     assert outputs == build_artifacts(tmp_path)
+    envelope = tmp_path / next(
+        name for name in outputs if name.startswith("data/envelopes/")
+    )
     for name in outputs:
         path = tmp_path / name
         original = path.read_bytes()
@@ -741,8 +744,21 @@ def test_artifact_store_real_files_and_drift_controls(tmp_path):
         with pytest.raises(ValueError, match="artifact drift"):
             build_artifacts(tmp_path, check=True)
         if name.startswith(("data/reports/", "data/snapshots/")):
+            original_envelope = envelope.read_bytes()
+            envelope.write_bytes(b"prior envelope")
+            before = {
+                artifact: artifact.read_bytes()
+                for artifact in tmp_path.rglob("*")
+                if artifact.is_file()
+            }
             with pytest.raises(ValueError, match="immutable artifact"):
                 build_artifacts(tmp_path)
+            assert {
+                artifact: artifact.read_bytes()
+                for artifact in tmp_path.rglob("*")
+                if artifact.is_file()
+            } == before
+            envelope.write_bytes(original_envelope)
         path.write_bytes(original)
     (tmp_path / "data/envelopes/orphan.json").write_text("{}")
     with pytest.raises(ValueError, match="no canonical fixture"):

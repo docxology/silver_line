@@ -35,6 +35,9 @@ reads PARTIAL, never EMPTY; a collision with an omitted ID's effective
 identity rejects the whole scan. Unsupported or unmatched items have not been
 cleared.
 
+I check existing reports and snapshots before rewriting any envelope. A
+conflict at an existing content address leaves the prior outputs intact.
+
 Malformed text is not evidence: descriptions and IDs containing surrogate code
 units are set aside, malformed labels are dropped, and malformed custodians
 surface custody gaps. A malformed release remains a declared release defect,

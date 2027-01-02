@@ -175,19 +175,40 @@ def build_artifacts(root: Path, *, check: bool = False) -> tuple[str, ...]:
     expected_envelopes = {p.name for p in fixtures}
     if {p.name for p in (root / "data/envelopes").glob("*.json")} - expected_envelopes:
         raise ValueError("envelope has no canonical fixture")
-    for name, content in sorted(outputs.items()):
+    names = tuple(sorted(outputs))
+    missing_immutable = []
+    envelopes = []
+    for name in names:
         path = root / name
+        content = outputs[name]
         if check:
             if not path.exists() or path.read_text(encoding="utf-8") != content:
                 raise ValueError(f"artifact drift: {name}")
-        else:
-            if path.exists() and name.startswith(("data/snapshots/", "data/reports/")):
+        elif name.startswith(("data/snapshots/", "data/reports/")):
+            if path.exists():
                 if path.read_text(encoding="utf-8") != content:
                     raise ValueError(f"immutable artifact differs: {name}")
             else:
-                path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_text(content, encoding="utf-8")
-    return tuple(sorted(outputs))
+                missing_immutable.append(name)
+        else:
+            envelopes.append(name)
+
+    for name in missing_immutable:
+        path = root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            with path.open("x", encoding="utf-8") as stream:
+                stream.write(outputs[name])
+        except FileExistsError:
+            if path.read_text(encoding="utf-8") != outputs[name]:
+                raise ValueError(f"immutable artifact differs: {name}") from None
+
+    for name in envelopes:
+        path = root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(outputs[name], encoding="utf-8")
+
+    return names
 
 
 def main() -> None:
